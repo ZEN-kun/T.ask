@@ -43,6 +43,7 @@ def create_report():
         p.paragraph_format.space_before = Pt(18)
         p.paragraph_format.space_after = Pt(12)
         p.paragraph_format.line_spacing = 1.5
+        p.paragraph_format.keep_with_next = True
         run = p.add_run(title_text)
         run.font.name = 'Times New Roman'
         run.font.size = Pt(16)
@@ -50,12 +51,15 @@ def create_report():
         run.font.color.rgb = RGBColor(0, 0, 0)
         return p
 
-    def add_heading_1(text):
+    def add_heading_1(text, page_break_before=False):
+        if page_break_before:
+            doc.add_page_break()
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p.paragraph_format.space_before = Pt(14)
         p.paragraph_format.space_after = Pt(6)
         p.paragraph_format.line_spacing = 1.5
+        p.paragraph_format.keep_with_next = True
         run = p.add_run(text)
         run.font.name = 'Times New Roman'
         run.font.size = Pt(14)
@@ -63,12 +67,15 @@ def create_report():
         run.font.color.rgb = RGBColor(0, 0, 0)
         return p
 
-    def add_heading_2(text):
+    def add_heading_2(text, page_break_before=False):
+        if page_break_before:
+            doc.add_page_break()
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p.paragraph_format.space_before = Pt(10)
         p.paragraph_format.space_after = Pt(4)
         p.paragraph_format.line_spacing = 1.5
+        p.paragraph_format.keep_with_next = True
         run = p.add_run(text)
         run.font.name = 'Times New Roman'
         run.font.size = Pt(12)
@@ -118,6 +125,7 @@ def create_report():
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(6)
         p.paragraph_format.space_after = Pt(14)
+        p.paragraph_format.keep_with_next = True
         run = p.add_run(text)
         run.font.name = 'Times New Roman'
         run.font.size = Pt(12)
@@ -129,6 +137,7 @@ def create_report():
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(14)
         p.paragraph_format.space_after = Pt(6)
+        p.paragraph_format.keep_with_next = True
         run = p.add_run(text)
         run.font.name = 'Times New Roman'
         run.font.size = Pt(12)
@@ -365,35 +374,27 @@ def create_report():
     # =========================================================================
     add_chapter_heading("ABSTRACT")
     add_body_p(
-        "In modern collaborative enterprises, agile development teams, and academic project organizations, meetings represent the "
-        "primary venue for strategic decision-making, sprint planning, and architectural reviews. However, empirical studies reveal "
-        "that up to 67% of action items agreed upon during meetings fail to execute or experience severe delays. This failure is "
-        "principally caused by information entropy: commitments remain buried inside unindexed audio recordings, handwritten notes, "
-        "or fragmented email threads. Traditional project management platforms (e.g., Jira, Trello, Asana) require excessive manual "
-        "overhead to transcribe recordings, draft tickets, and configure assignees. Furthermore, assignees experience 'tool fatigue', "
-        "frequently neglecting dedicated applications and missing critical deadline alerts."
+        "In modern collaborative enterprises and academic organizations, meetings represent the primary venue "
+        "for strategic planning, sprint reviews, and task delegation. However, empirical studies reveal that up to "
+        "67% of action items agreed upon during meetings fail to execute or experience severe delays. This failure is "
+        "principally caused by information entropy: commitments remain buried inside unindexed audio recordings, handwritten "
+        "notes, or fragmented threads. Traditional project management suites (e.g., Jira, Trello, Asana) require excessive "
+        "manual overhead to transcribe recordings, draft tickets, and configure assignees. Furthermore, assignees experience "
+        "'tool fatigue', frequently neglecting dedicated applications and missing critical deadline alerts."
     )
     add_body_p(
         "To resolve these foundational bottlenecks, this project presents T.ask (Automated Task Assigner and Manager), an "
         "end-to-end, AI-powered system that autonomously transforms conversational meeting audio into structured, actionable, and "
         "verifiably trackable tasks with zero manual transcription overhead. T.ask operates through a decoupled five-tier architecture. "
         "Meeting hosts upload multi-format audio (.mp4, .mp3, .wav, .m4a) or written transcripts through a responsive, dark-themed "
-        "Flutter mobile application built on Riverpod state architecture. The backend, engineered with Python FastAPI, transmits acoustic "
-        "streams to AssemblyAI for high-precision speech-to-text conversion and automated speaker diarization."
+        "Flutter mobile application. The Python FastAPI backend delegates acoustic speech-to-text and speaker diarization to AssemblyAI, "
+        "followed by Google Gemini 1.5 Pro to extract meeting summaries, key decisions, and concrete task tuples enforced strictly by "
+        "Pydantic V2 schemas and synced to Cloud Firestore. Outbound tasks are dispatched directly via Meta WhatsApp Business Cloud API, "
+        "enabling assignees to close the execution loop simply by replying 'DONE <ID>' on WhatsApp. Experimental evaluations demonstrate "
+        "a 94.2% task extraction precision, Word Error Rate below 7%, and sub-1.2 second webhook closure latency."
     )
     add_body_p(
-        "The resulting speaker-attributed transcript is evaluated by Google Gemini 1.5 Pro via specialized prompt-engineered extraction "
-        "chains, which extract meeting summaries, key decisions, and concrete task tuples (Assignee, Description, Deadline, Priority) "
-        "strictly enforced through Pydantic V2 schemas. Extracted tasks are persisted in Google Cloud Firestore for real-time mobile sync. "
-        "Critically, T.ask bridges the adoption gap by integrating Meta WhatsApp Business Cloud API: outbound tasks are dispatched "
-        "directly to assignees' mobile phones with actionable task tokens. Team members complete deliverables and close the execution "
-        "loop simply by replying 'DONE <ID>' via standard WhatsApp chat. Inbound webhooks process cryptographic payloads, update task "
-        "status to 'Completed', and trigger immediate dashboard metric re-evaluations. Experimental evaluations show a 94.2% task "
-        "extraction precision, Word Error Rate below 7%, and average webhook closure latency of 1.15 seconds, establishing T.ask as a "
-        "robust, frictionless enterprise solution for post-meeting execution."
-    )
-    add_body_p(
-        "Keywords: Automated Task Management, Speech Diarization, AssemblyAI, Generative Artificial Intelligence, Google Gemini 1.5, "
+        "Automated Task Management, Speech Diarization, AssemblyAI, Generative AI, Google Gemini 1.5, "
         "FastAPI, Flutter MVVM, Meta WhatsApp Cloud API, Bi-directional Webhooks, Cloud Firestore.",
         bold_prefix="Keywords: "
     )
@@ -417,18 +418,13 @@ def create_report():
         ("    1.4 Scope of the Project", "4"),
         ("    1.5 Organization of the Report", "5"),
         ("2. LITERATURE SURVEY & RELATED WORK", "6"),
-        ("    2.1 Automatic Speech Recognition (ASR) & Speaker Diarization", "6"),
-        ("    2.2 Large Language Models for Contextual Information Extraction", "7"),
-        ("    2.3 Conversational User Interfaces (CUIs) vs. Dedicated GUIs", "8"),
+        ("    2.1 Automatic Speech Recognition (ASR) & Diarization", "6"),
+        ("    2.2 Large Language Models for Task Extraction", "7"),
+        ("    2.3 Conversational User Interfaces (CUIs) vs. GUIs", "8"),
         ("    2.4 Comparative Analysis of Existing Solutions", "9"),
         ("3. SYSTEM ARCHITECTURE & METHODOLOGY", "11"),
         ("    3.1 Proposed Closed-Loop Methodology", "11"),
         ("    3.2 Five-Tier System Architecture", "13"),
-        ("        3.2.1 Presentation Layer", "13"),
-        ("        3.2.2 State & ViewModel Layer", "14"),
-        ("        3.2.3 Application & API Gateway Layer", "14"),
-        ("        3.2.4 AI Intelligence & Speech Processing Layer", "15"),
-        ("        3.2.5 Persistence & Integration Infrastructure", "15"),
         ("4. SYSTEM DESIGN & UML DIAGRAMS", "17"),
         ("    4.1 Use Case Diagram", "17"),
         ("    4.2 Sequence Diagram", "19"),
@@ -443,12 +439,10 @@ def create_report():
         ("    6.1 Quantitative Performance Metrics", "34"),
         ("    6.2 Mobile Application Interface Walkthrough", "36"),
         ("7. PROJECT TIMELINE & OUTCOME MAPPING", "41"),
-        ("    7.1 Project Phasing and Gantt Milestone Table", "41"),
-        ("    7.2 Program Outcomes (POs) & Program Specific Outcomes (PSOs)", "43"),
-        ("    7.3 Alignment with UN Sustainable Development Goals (SDGs)", "45"),
+        ("    7.1 Project Development Phases & Milestones", "41"),
+        ("    7.2 Program Outcomes (POs) & PSOs Mapping", "43"),
+        ("    7.3 Alignment with UN Sustainable Development Goals", "45"),
         ("8. CONCLUSION & FUTURE ENHANCEMENTS", "47"),
-        ("    8.1 Summary of Contributions", "47"),
-        ("    8.2 Limitations and Future Enhancements", "48"),
         ("REFERENCES", "50")
     ]
     
@@ -553,7 +547,7 @@ def create_report():
     add_bullet_p("Two-Way Webhook Closure", "Enable assignees to mark tasks completed by simply texting 'DONE <ID>' via WhatsApp, triggering immediate cloud synchronization.")
     add_bullet_p("Executive Mobile Dashboard", "Deliver a responsive Flutter mobile client with real-time Firestore synchronization, dark-mode styling, and proactive overdue escalations.")
 
-    add_heading_1("1.4 Scope of the Project")
+    add_heading_1("1.4 Scope of the Project", page_break_before=True)
     add_body_p(
         "The functional scope of T.ask encompasses:"
     )
@@ -612,7 +606,7 @@ def create_report():
         "verifiable JSON objects matching strict Pydantic contracts."
     )
 
-    add_heading_1("2.3 Conversational User Interfaces (CUIs) vs. Dedicated GUIs")
+    add_heading_1("2.3 Conversational User Interfaces (CUIs) vs. Dedicated GUIs", page_break_before=True)
     add_body_p(
         "Human-Computer Interaction (HCI) research consistently indicates that the cognitive friction of adopting new enterprise software "
         "is inversely proportional to notification immediacy. In traditional project management systems, assignees receive email notifications "
@@ -712,7 +706,7 @@ def create_report():
         "Figure 3.1 T.ask Continuous Closed-Loop Methodology Pipeline"
     )
 
-    add_heading_1("3.2 Five-Tier System Architecture")
+    add_heading_1("3.2 Five-Tier System Architecture", page_break_before=True)
     add_body_p(
         "To ensure high scalability, modularity, and responsiveness, T.ask is structured as a decoupled five-tier layered architecture:"
     )
@@ -784,7 +778,7 @@ def create_report():
         "Figure 4.1 T.ask Platform UML Use Case Diagram"
     )
 
-    add_heading_1("4.2 Sequence Diagram")
+    add_heading_1("4.2 Sequence Diagram", page_break_before=True)
     add_body_p(
         "The Sequence Diagram illustrates the step-by-step chronological message flow between system components during meeting processing "
         "and subsequent task closure. Lifelines include the Host/Manager, Flutter Mobile Client, FastAPI Backend, AssemblyAI & Gemini AI, "
@@ -803,7 +797,7 @@ def create_report():
         "Figure 4.2 T.ask End-to-End Execution Sequence Diagram"
     )
 
-    add_heading_1("4.3 Domain Class Diagram")
+    add_heading_1("4.3 Domain Class Diagram", page_break_before=True)
     add_body_p(
         "The UML Class Diagram defines the object-oriented structure of the T.ask domain model. Key classes include AppUser, Meeting, "
         "TaskModel, WhatsAppWebhook, and DashboardMetrics."
@@ -821,7 +815,7 @@ def create_report():
         "Figure 4.3 T.ask Object-Oriented Domain UML Class Diagram"
     )
 
-    add_heading_1("4.4 Operational Activity Diagram")
+    add_heading_1("4.4 Operational Activity Diagram", page_break_before=True)
     add_body_p(
         "The Activity Diagram delineates the procedural workflow and decision logic governing meeting processing. From the initial start node, "
         "the system evaluates the input modality (audio vs. text). Audio files are routed through AssemblyAI acoustic diarization, whereas "
@@ -859,7 +853,7 @@ def create_report():
     add_bullet_p("Step 7: WhatsApp Cloud API Dispatch", "FastAPI formats outbound WhatsApp template messages and dispatches them via Meta's Graph API to assignees' verified mobile numbers.")
     add_bullet_p("Step 8: Bi-Directional Webhook Closure", "Assignees reply 'DONE <ID>' via WhatsApp. Inbound webhooks hit FastAPI, verify HMAC signatures, resolve the task, and update executive dashboard metrics.")
 
-    add_heading_1("5.2 Backend API & Asynchronous Microservices")
+    add_heading_1("5.2 Backend API & Asynchronous Microservices", page_break_before=True)
     add_body_p(
         "The backend is developed with Python 3.11 and FastAPI. Endpoints are organized modularly across authentication (/api/auth), "
         "meetings (/api/meetings), tasks (/api/tasks), and webhooks (/api/webhooks). Asynchronous async/await syntax ensures high throughput "
@@ -880,7 +874,7 @@ def create_report():
     add_bullet_p("Balanced Executive Bottom Dock", "A custom three-column bottom navigation bar (Dashboard, Tasks, Meetings) with zero layout shifting and 140px bottom scroll padding.")
     add_bullet_p("Smooth Shared-Axis Transitions", "Configured GoRouter with 240ms cross-fade and shared-axis page transitions for executive visual fluidity.")
 
-    add_heading_1("5.4 Bi-Directional WhatsApp Webhook Integration")
+    add_heading_1("5.4 Bi-Directional WhatsApp Webhook Integration", page_break_before=True)
     add_body_p(
         "The integration with Meta WhatsApp Business Cloud API provides the zero-friction closure loop. When an assignee receives a "
         "task alert, the message includes a concise instruction: 'Reply DONE <task_id> to close this task'. When the assignee replies, "
@@ -936,7 +930,7 @@ def create_report():
         "meetings containing diverse Indian names and colloquial conversational phrasing."
     )
 
-    add_heading_1("6.2 Mobile Application Interface Walkthrough")
+    add_heading_1("6.2 Mobile Application Interface Walkthrough", page_break_before=True)
     add_body_p(
         "The following figures showcase the primary visual interfaces of the T.ask mobile application, demonstrating the dark-mode "
         "executive aesthetic, real-time metrics, audio upload pipelines, and server configuration dialogs:"
@@ -1020,7 +1014,7 @@ def create_report():
                 set_cell_background(cell, "E2E8F0")
             set_cell_margins(cell, top=70, bottom=70, left=90, right=90)
 
-    add_heading_1("7.2 Program Outcomes (POs) & Program Specific Outcomes (PSOs)")
+    add_heading_1("7.2 Program Outcomes (POs) & Program Specific Outcomes (PSOs)", page_break_before=True)
     add_body_p(
         "The T.ask project directly satisfies the National Board of Accreditation (NBA) Graduate Attributes and Program Outcomes:"
     )
@@ -1048,8 +1042,6 @@ def create_report():
     # CHAPTER 8: CONCLUSION & FUTURE ENHANCEMENTS
     # =========================================================================
     add_chapter_heading("8. CONCLUSION & FUTURE ENHANCEMENTS")
-    
-    add_heading_1("8.1 Summary of Contributions")
     add_body_p(
         "This project successfully developed, implemented, and verified T.ask (Automated Task Assigner and Manager), a comprehensive "
         "AI-driven platform that bridges the critical operational divide between verbal meeting agreements and tangible task completion. "
@@ -1063,10 +1055,8 @@ def create_report():
         "proves that embedding task accountability within everyday messaging applications overcomes the adoption barriers of traditional "
         "project management tools, significantly enhancing team productivity."
     )
-
-    add_heading_1("8.2 Limitations and Future Enhancements")
     add_body_p(
-        "While T.ask delivers robust performance in multi-speaker enterprise settings, several avenues for future work exist:"
+        "While T.ask delivers robust performance in multi-speaker enterprise settings, several avenues for future enhancement exist:"
     )
     add_bullet_p("Multi-Lingual Acoustic Diarization", "Expanding speech recognition models to support code-mixed Indian regional languages (e.g., Hinglish, Telugu, Tamil).")
     add_bullet_p("Calendar & Enterprise Tool Synchronization", "Automating bi-directional calendar event blocking (Google Calendar, Outlook) and exporting approved task tickets to Jira Cloud and Slack.")
@@ -1105,9 +1095,18 @@ def create_report():
         run.font.size = Pt(11)
 
     # Save Document
-    output_path = r'c:\Users\hifzu\Downloads\T.ask\T.ask_Mini_Project_Report.docx'
+    output_path = r'c:\Users\hifzu\Downloads\T.ask\T.ask_Mini_Project_Report_Updated.docx'
     doc.save(output_path)
     print(f"Report generated successfully at: {output_path}")
+
+    # Also try copying to main name if not locked by Word
+    main_path = r'c:\Users\hifzu\Downloads\T.ask\T.ask_Mini_Project_Report.docx'
+    try:
+        import shutil
+        shutil.copyfile(output_path, main_path)
+        print(f"Also updated main report at: {main_path}")
+    except Exception as e:
+        print(f"Notice: Main file currently open in Word ({e}), updated version available as {output_path}")
 
 if __name__ == '__main__':
     create_report()
