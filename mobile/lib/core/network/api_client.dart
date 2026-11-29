@@ -7,9 +7,10 @@ class ApiClient {
   final StorageService storageService;
 
   ApiClient({required this.storageService, String? baseUrl}) {
+    final effectiveBaseUrl = storageService.getServerUrl() ?? baseUrl ?? AppConstants.defaultApiBaseUrl;
     dio = Dio(
       BaseOptions(
-        baseUrl: baseUrl ?? AppConstants.defaultApiBaseUrl,
+        baseUrl: effectiveBaseUrl,
         connectTimeout: const Duration(seconds: 60),
         receiveTimeout: const Duration(seconds: 90),
         sendTimeout: const Duration(seconds: 60),
@@ -59,5 +60,21 @@ class ApiClient {
         },
       ),
     );
+  }
+
+  void updateBaseUrl(String newUrl) {
+    var sanitized = newUrl.trim();
+    if (!sanitized.startsWith('http://') && !sanitized.startsWith('https://')) {
+      sanitized = 'http://$sanitized';
+    }
+    if (!sanitized.endsWith('/api')) {
+      if (sanitized.endsWith('/')) {
+        sanitized = '${sanitized}api';
+      } else {
+        sanitized = '$sanitized/api';
+      }
+    }
+    dio.options.baseUrl = sanitized;
+    storageService.setServerUrl(sanitized);
   }
 }

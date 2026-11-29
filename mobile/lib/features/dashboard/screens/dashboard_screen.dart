@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:task_mobile/app/theme.dart';
 import 'package:task_mobile/core/widgets/floating_bottom_nav_bar.dart';
 import 'package:task_mobile/core/widgets/glossy_background.dart';
+import 'package:task_mobile/core/widgets/server_settings_dialog.dart';
 import 'package:task_mobile/features/auth/providers/auth_provider.dart';
 import 'package:task_mobile/features/dashboard/providers/dashboard_firestore_provider.dart';
 import 'package:task_mobile/features/meetings/models/meeting_model.dart';
@@ -132,6 +133,13 @@ class DashboardScreen extends ConsumerWidget {
                           ],
                         ),
                       ),
+                      IconButton(
+                        icon: const Icon(Icons.dns_rounded, size: 20),
+                        tooltip: 'Server Settings',
+                        color: AppTheme.textSecondary(context),
+                        onPressed: () => ServerSettingsDialog.show(context),
+                      ),
+                      const SizedBox(width: 4),
                       // User Profile Avatar with Ring
                       InkWell(
                         borderRadius: BorderRadius.circular(24),

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:task_mobile/app/theme.dart';
 import 'package:task_mobile/core/utils/validation_utils.dart';
 import 'package:task_mobile/core/widgets/glossy_background.dart';
+import 'package:task_mobile/core/widgets/server_settings_dialog.dart';
 import 'package:task_mobile/features/auth/models/app_user.dart';
 import 'package:task_mobile/features/auth/providers/auth_provider.dart';
 
@@ -173,6 +174,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: IconButton(
+                        icon: const Icon(Icons.dns_rounded, size: 20),
+                        tooltip: 'Server Settings',
+                        color: AppTheme.textSecondary(context),
+                        onPressed: () => ServerSettingsDialog.show(context),
+                      ),
+                    ),
                     Center(
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

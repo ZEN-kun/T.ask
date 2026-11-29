@@ -11,6 +11,24 @@ class ApiService {
   ApiService(this._client);
 
   Dio get _dio => _client.dio;
+  ApiClient get client => _client;
+  String get baseUrl => _client.dio.options.baseUrl;
+  void updateBaseUrl(String url) => _client.updateBaseUrl(url);
+
+  Future<bool> testConnection([String? testUrl]) async {
+    try {
+      final dioToUse = testUrl != null
+          ? Dio(BaseOptions(
+              baseUrl: testUrl.endsWith('/api') ? testUrl : (testUrl.endsWith('/') ? '${testUrl}api' : '$testUrl/api'),
+              connectTimeout: const Duration(seconds: 4),
+            ))
+          : _dio;
+      final res = await dioToUse.get('/health');
+      return res.statusCode == 200;
+    } catch (_) {
+      return false;
+    }
+  }
 
   // Auth
   Future<Map<String, dynamic>> login(String email, String password) async {

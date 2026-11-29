@@ -49,4 +49,12 @@ class StorageService {
   String? getSavedEmail() {
     return _prefs.getString(AppConstants.savedEmailKey);
   }
+
+  Future<void> setServerUrl(String url) async {
+    await _prefs.setString(AppConstants.serverUrlKey, url);
+  }
+
+  String? getServerUrl() {
+    return _prefs.getString(AppConstants.serverUrlKey);
+  }
 }

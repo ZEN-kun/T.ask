@@ -1,10 +1,12 @@
 import 'dart:convert';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_mobile/app/theme.dart';
 import 'package:task_mobile/core/utils/file_picker_helper.dart';
 import 'package:task_mobile/core/widgets/glossy_background.dart';
+import 'package:task_mobile/core/widgets/server_settings_dialog.dart';
 import 'package:task_mobile/features/auth/models/app_user.dart';
 import 'package:task_mobile/features/auth/providers/auth_provider.dart';
 
@@ -207,10 +209,25 @@ class _CreateMeetingScreenState extends ConsumerState<CreateMeetingScreen> {
         setState(() {
           _isProcessing = false;
         });
+        final isConnError = e is DioException &&
+            (e.type == DioExceptionType.connectionError || e.type == DioExceptionType.connectionTimeout);
+
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
+            duration: const Duration(seconds: 8),
             backgroundColor: const Color(0xFFDC2626),
-            content: Text('Failed to process meeting: ${e.toString()}'),
+            content: Text(
+              isConnError
+                  ? 'Cannot connect to backend server. Make sure the backend is running with --host 0.0.0.0 and your Server URL is set to your computer\'s IP.'
+                  : 'Failed to process meeting: ${e.toString()}',
+            ),
+            action: isConnError
+                ? SnackBarAction(
+                    label: 'Server IP',
+                    textColor: Colors.white,
+                    onPressed: () => ServerSettingsDialog.show(context),
+                  )
+                : null,
           ),
         );
       }
@@ -234,6 +251,13 @@ class _CreateMeetingScreenState extends ConsumerState<CreateMeetingScreen> {
             ),
           ),
           iconTheme: IconThemeData(color: AppTheme.textPrimary(context)),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.dns_rounded),
+              tooltip: 'Server Settings',
+              onPressed: () => ServerSettingsDialog.show(context),
+            ),
+          ],
         ),
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
