@@ -28,6 +28,8 @@ app.include_router(auth.router, prefix=settings.API_V1_STR)
 app.include_router(meetings.router, prefix=settings.API_V1_STR)
 app.include_router(tasks.router, prefix=settings.API_V1_STR)
 app.include_router(webhooks.router, prefix=settings.API_V1_STR)
+# Also register webhooks directly at root so both /api/webhooks and /webhooks work
+app.include_router(webhooks.router, prefix="")
 
 
 @app.get("/")

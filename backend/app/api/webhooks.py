@@ -20,6 +20,7 @@ class SimulateReplyRequest(BaseModel):
 
 
 @router.get("/whatsapp")
+@router.get("/whatsapp/")
 def verify_whatsapp_webhook(
     hub_mode: str = Query(..., alias="hub.mode"),
     hub_challenge: str = Query(..., alias="hub.challenge"),
@@ -45,6 +46,7 @@ def verify_whatsapp_webhook(
 
 
 @router.post("/whatsapp")
+@router.post("/whatsapp/")
 async def handle_whatsapp_webhook(request: Request, db: Session = Depends(get_db)):
     """
     Receives incoming WhatsApp messages (e.g., 'DONE 12').
