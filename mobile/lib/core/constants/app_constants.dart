@@ -2,9 +2,10 @@ class AppConstants {
   static const String appName = 'T.ask';
   static const String motto = 'What are your Tasks?';
 
-  // Primary backend URL set to the host PC IP on the mobile hotspot network
-  static const String defaultApiBaseUrl = 'http://10.91.227.106:8000/api';
+  // Primary backend URL set to the live Render cloud deployment
+  static const String defaultApiBaseUrl = 'https://t-ask.onrender.com/api';
   static const List<String> fallbackApiBaseUrls = [
+    'https://t-ask.onrender.com/api',
     'http://10.91.227.106:8000/api',
     'http://10.0.2.2:8000/api',
     'http://127.0.0.1:8000/api',
